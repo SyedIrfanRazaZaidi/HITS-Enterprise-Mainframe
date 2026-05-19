@@ -1,4 +1,4 @@
-# 🏛️ H.I.T.S. Enterprise Mainframe - v1.0
+# 🏛️ H.I.T.S. Enterprise Mainframe 
 
 **Course:** Database Management System  
 **Instructor:** Sir Zafar Qasim  
