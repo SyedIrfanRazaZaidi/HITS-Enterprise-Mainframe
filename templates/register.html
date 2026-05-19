@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center mt-4 mb-5">
+    <div class="col-xl-10 col-lg-11">
+        <div class="card border-0 shadow-lg overflow-hidden" style="border-radius: 20px;">
+            <div class="row g-0">
+                <div class="col-lg-5 p-5 text-white d-flex flex-column justify-content-between position-relative" style="background-color: var(--hits-dark);">
+                    <div class="position-absolute top-0 start-0 w-100 h-100" style="opacity: 0.03; background-image: radial-gradient(#d97706 2px, transparent 2px); background-size: 24px 24px;"></div>
+                    <div class="position-relative z-1">
+                        <svg width="45" height="45" viewBox="0 0 100 100" class="mb-3">
+                            <path d="M50 5 L93 30 L93 70 L50 95 L7 70 L7 30 Z" fill="none" stroke="#d97706" stroke-width="8"/>
+                            <path d="M50 25 L75 40 L75 60 L50 75 L25 60 L25 40 Z" fill="#d97706"/>
+                        </svg>
+                        <h2 class="fw-bold text-white mb-0" style="font-family: 'Montserrat', sans-serif;">Clearance Setup</h2>
+                        <p class="text-white-50 small mb-0 fw-medium">Universal Registration Portal</p>
+                    </div>
+                    <div class="position-relative z-1 mt-5">
+                        <h6 class="text-uppercase text-white-50 small fw-bold tracking-widest mb-3">Architected By The Board</h6>
+                        <div class="d-flex align-items-center">
+                            <div class="d-flex me-3 avatar-stack">
+                                <img src="{{ url_for('static', filename='images/irfan.jpeg') }}" style="z-index: 4;" title="Syed Irfan Raza (Chief Executive Officer)" onerror="this.src='https://ui-avatars.com/api/?name=Syed+Irfan&background=d97706&color=fff'">
+                                <img src="{{ url_for('static', filename='images/taha.jpeg') }}" style="z-index: 3; margin-left: -15px;" title="Mohammad Taha Siddiqui (Chief Operations Officer)" onerror="this.src='https://ui-avatars.com/api/?name=Mohammad+Taha&background=64748b&color=fff'">
+                                <img src="{{ url_for('static', filename='images/shaheer.jpeg') }}" style="z-index: 2; margin-left: -15px;" title="Syed Shaheer Sohail (Chief Technology Officer)" onerror="this.src='https://ui-avatars.com/api/?name=Syed+Shaheer&background=64748b&color=fff'">
+                                <img src="{{ url_for('static', filename='images/hamdan.jpeg') }}" style="z-index: 1; margin-left: -15px;" title="Hamdan Ahmed Siddiqui (Lead Product Architect)" onerror="this.src='https://ui-avatars.com/api/?name=Hamdan+Ahmed&background=64748b&color=fff'">
+                            </div>
+                            <div>
+                                <h6 class="text-white mb-0 small fw-bold">100% In-House Engine</h6>
+                                <span class="text-primary fw-bold" style="font-size: 0.75rem;">Engineered for the Future</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7 bg-white p-4 p-md-5 d-flex flex-column justify-content-center">
+                    <div class="w-100 mx-auto" style="max-width: 450px;">
+                        <div class="mb-4">
+                            <h3 class="fw-bold text-dark mb-1">Account Creation</h3>
+                            <p class="text-muted small fw-medium">Register manually to access the secure registry.</p>
+                        </div>
+                        <form method="POST" action="{{ url_for('register') }}">
+                            <div class="row g-2 mb-3">
+                                <div class="col-6"><input type="text" name="first_name" class="form-control bg-light border-0 fw-bold py-2" placeholder="First Name" required></div>
+                                <div class="col-6"><input type="text" name="last_name" class="form-control bg-light border-0 fw-bold py-2" placeholder="Last Name" required></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <select name="role" id="roleSelect" class="form-select bg-light border-0 fw-bold py-2 text-primary" required>
+                                    <option value="" disabled selected>Select Authorization Role</option>
+                                    <option value="student">Student Account</option>
+                                    <option value="teacher">Teacher Account</option>
+                                    <option value="admin">Administrator Account</option>
+                                </select>
+                            </div>
+
+                            <div id="studentFields" style="display: none;">
+                                <hr class="opacity-10 mb-3">
+                                <h6 class="fw-bold small text-muted mb-2">Academic Details</h6>
+                                <div class="row g-2 mb-3">
+                                    <div class="col-6">
+                                        <select name="major" class="form-select bg-light border-0 fw-bold py-2">
+                                            <option value="Computer Science">Computer Science</option>
+                                            <option value="Cybersecurity">Cybersecurity</option>
+                                            <option value="Software Engineering">Software Engineering</option>
+                                            <option value="Artificial Intelligence">Artificial Intelligence</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-3"><input type="number" name="semester" class="form-control bg-light border-0 fw-bold py-2" placeholder="Sem (1-8)" min="1" max="8"></div>
+                                    <div class="col-3">
+                                        <select name="section" class="form-select bg-light border-0 fw-bold py-2">
+                                            <option value="A">Sec A</option><option value="B">Sec B</option><option value="C">Sec C</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="mb-3"><input type="tel" name="phone" class="form-control bg-light border-0 fw-bold py-2" placeholder="Phone Number"></div>
+                                <hr class="opacity-10 mb-3">
+                            </div>
+
+                            <div class="mb-3"><input type="text" name="username" class="form-control bg-light border-0 fw-bold py-2" placeholder="Email / ID (Used for Login)" required></div>
+                            <div class="mb-4"><input type="password" name="password" class="form-control bg-light border-0 fw-bold py-2" placeholder="Set Secure Password" required></div>
+                            
+                            <button type="submit" class="btn btn-dark w-100 py-3 rounded-3 fw-bold fs-5 mb-4">Establish Protocols</button>
+                            <div class="text-center mt-2">
+                                <p class="small text-muted fw-medium mb-0">Already registered? <a href="{{ url_for('login') }}" class="text-decoration-none fw-bold border-bottom border-dark text-dark pb-1 ms-1">Return to Login</a></p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Simple script to reveal student options only when 'Student' is selected
+    document.getElementById('roleSelect').addEventListener('change', function() {
+        var studentFields = document.getElementById('studentFields');
+        if (this.value === 'student') {
+            studentFields.style.display = 'block';
+        } else {
+            studentFields.style.display = 'none';
+        }
+    });
+</script>
+{% endblock %}

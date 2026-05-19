@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H.I.T.S. | Enterprise Mainframe</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    
+    <nav class="navbar sticky-top shadow-sm">
+        <div class="container d-flex justify-content-between align-items-center">
+            
+            <a class="navbar-brand hits-brand-bold text-decoration-none" href="/">
+                <svg width="32" height="32" viewBox="0 0 100 100" class="me-2">
+                    <path d="M50 5 L93 30 L93 70 L50 95 L7 70 L7 30 Z" fill="none" stroke="#d97706" stroke-width="8"/>
+                    <path d="M50 25 L75 40 L75 60 L50 75 L25 60 L25 40 Z" fill="#d97706"/>
+                </svg>
+                H.I.T.S<span class="hits-dot">.</span>
+            </a>
+            
+            <div>
+                {% if current_user.is_authenticated %}
+                <a href="{{ url_for('attendance') }}" class="btn btn-outline-primary btn-sm px-3 fw-bold rounded-pill me-3">
+                    <i class="bi bi-calendar-check-fill me-1"></i> Teacher Portal
+                </a>
+                <span class="text-muted small me-3 fw-medium">Admin ID: <span class="text-dark fw-bold">{{ current_user.username }}</span></span>
+                <a href="{{ url_for('logout') }}" class="btn btn-outline-dark btn-sm px-4 fw-bold rounded-pill">Sign Out</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4 pb-5">
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }} border-0 shadow-sm fw-bold mb-4" role="alert">
+                    <i class="bi bi-info-circle-fill me-2"></i>{{ message }}
+                </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+        
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

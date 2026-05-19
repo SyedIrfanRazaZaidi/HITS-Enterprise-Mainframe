@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-end mb-4 mt-3">
+    <div>
+        <h2 class="fw-bold mb-1" style="color: #111827;">
+            <i class="bi bi-calendar-check-fill text-primary me-2"></i>Instructional Operations
+        </h2>
+        <p class="text-muted mb-0 fw-medium">H.I.T.S. Teacher Portal - Daily Attendance Logging</p>
+    </div>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-dark fw-bold px-4 rounded-3">
+        <i class="bi bi-arrow-left me-2"></i>Back to Registry
+    </a>
+</div>
+
+<div class="card card-aura p-4 mb-4 bg-white border-0 shadow-sm rounded-4">
+    <h6 class="text-uppercase small fw-bold text-muted mb-3 tracking-widest">Data Hierarchy Isolation</h6>
+    <form method="GET" action="{{ url_for('attendance') }}" class="row g-3 align-items-end">
+        
+        <div class="col-md-4">
+            <label class="form-label small fw-bold">1. Academic Domain</label>
+            <select name="major" class="form-select bg-light border-0 fw-medium">
+                <option value="Computer Science" 
+                    {% if major == 'Computer Science' %}selected{% endif %}>
+                    Computer Science
+                </option>
+                <option value="Cybersecurity" 
+                    {% if major == 'Cybersecurity' %}selected{% endif %}>
+                    Cybersecurity
+                </option>
+                <option value="Software Engineering" 
+                    {% if major == 'Software Engineering' %}selected{% endif %}>
+                    Software Engineering
+                </option>
+                <option value="Artificial Intelligence" 
+                    {% if major == 'Artificial Intelligence' %}selected{% endif %}>
+                    Artificial Intelligence
+                </option>
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label small fw-bold">2. Semester (Yields Year)</label>
+            <select name="semester" class="form-select bg-light border-0 fw-medium">
+                {% for i in range(1, 9) %}
+                    <option value="{{ i }}" {% if sem == i %}selected{% endif %}>
+                        Semester {{ i }} (Year {{ (i + 1) // 2 }})
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label small fw-bold">3. Section Subset</label>
+            <select name="section" class="form-select bg-light border-0 fw-medium">
+                <option value="A" {% if sec == 'A' %}selected{% endif %}>Section A</option>
+                <option value="B" {% if sec == 'B' %}selected{% endif %}>Section B</option>
+                <option value="C" {% if sec == 'C' %}selected{% endif %}>Section C</option>
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-dark w-100 fw-bold">Load Class</button>
+        </div>
+    </form>
+</div>
+
+<div class="card card-aura overflow-hidden mb-5">
+    <div class="card-header bg-dark text-white p-4 border-0">
+        <h5 class="mb-0 fw-bold">{{ major }} • Semester {{ sem }} • Section {{ sec }}</h5>
+        <span class="text-white-50 small">Isolated Cohort View. Current Total: {{ students|length }} Scholars.</span>
+    </div>
+    
+    <form method="POST" action="{{ url_for('submit_attendance') }}">
+        <div class="p-3 bg-light border-bottom d-flex align-items-center">
+            <label class="fw-bold me-3 text-dark">Log Date:</label>
+            <input type="date" name="attendance_date" class="form-control w-auto border-0 shadow-sm fw-medium text-muted" required id="attDate">
+        </div>
+
+        <table class="table table-hover align-middle mb-0">
+            <thead class="bg-light">
+                <tr>
+                    <th class="ps-4">ID</th>
+                    <th>Scholar Name</th>
+                    <th>Current Attendance</th>
+                    <th class="text-end pe-4">Mark Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in students %}
+                <tr>
+                    <td class="ps-4 text-muted small fw-bold">#{{ s.id }}</td>
+                    <td class="fw-bold text-dark">{{ s.first_name }} {{ s.last_name }}</td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <div class="progress flex-grow-1 me-2" style="height: 6px;">
+                                <div class="progress-bar {% if att_data[s.id] >= 75 %}bg-success{% elif att_data[s.id] >= 50 %}bg-warning{% else %}bg-danger{% endif %}" style="width: {{ att_data[s.id] }}%"></div>
+                            </div>
+                            <span class="small fw-bold">{{ att_data[s.id] }}%</span>
+                        </div>
+                    </td>
+                    <td class="text-end pe-4">
+                        <input type="hidden" name="student_ids" value="{{ s.id }}">
+                        <div class="btn-group shadow-sm" role="group">
+                            <input type="radio" class="btn-check" name="status_{{ s.id }}" id="pres_{{ s.id }}" value="Present" checked>
+                            <label class="btn btn-outline-success btn-sm fw-bold px-3" for="pres_{{ s.id }}">Present</label>
+                            
+                            <input type="radio" class="btn-check" name="status_{{ s.id }}" id="abs_{{ s.id }}" value="Absent">
+                            <label class="btn btn-outline-danger btn-sm fw-bold px-3" for="abs_{{ s.id }}">Absent</label>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" class="text-center py-5 text-muted fw-bold">
+                        <i class="bi bi-people d-block fs-1 mb-2"></i>No scholars found in this specific hierarchy.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        {% if students %}
+        <div class="p-4 bg-light border-top text-end">
+            <button type="submit" class="btn btn-hits-primary px-5 py-3 fw-bold fs-5 shadow-sm">
+                <i class="bi bi-check2-all me-2"></i>Commit Daily Attendance to Ledger
+            </button>
+        </div>
+        {% endif %}
+    </form>
+</div>
+
+<script>
+    document.getElementById('attDate').valueAsDate = new Date();
+</script>
+{% endblock %}

@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@800&display=swap');
+
+:root {
+    /* FIXED: Removed the accidental 'var' keyword here */
+    --hits-dark: #111827;      
+    --hits-accent: #d97706;    
+    --hits-accent-hover: #b45309; 
+    --hits-slate: #6b7280;
+    --hits-light: #f3f4f6;
+    --hits-border: #e5e7eb;
+}
+
+body {
+    background-color: var(--hits-light);
+    font-family: 'Inter', sans-serif;
+    color: #111827;
+}
+
+.text-primary { color: var(--hits-accent) !important; }
+.bg-primary { background-color: var(--hits-accent) !important; }
+
+.hits-brand-bold {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.6rem;
+    letter-spacing: -1px;
+    color: #111827;
+    display: flex;
+    align-items: center;
+}
+.hits-dot { color: var(--hits-accent); font-size: 2.8rem; line-height: 0; margin-left: 2px; }
+
+.navbar { background: #ffffff; border-bottom: 2px solid var(--hits-accent); padding: 1rem 0; }
+
+.card-aura {
+    background: #ffffff; border: 1px solid var(--hits-border);
+    border-radius: 12px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+}
+
+.btn-hits-primary, .btn-primary {
+    background: var(--hits-accent) !important; color: white !important;
+    font-weight: 700; padding: 0.6rem 1.5rem; border-radius: 8px;
+    border: none !important; transition: all 0.3s ease;
+}
+
+.btn-hits-primary:hover, .btn-primary:hover {
+    background: var(--hits-accent-hover) !important; transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+}
+
+/* Base Tables */
+.table thead th {
+    background: #e5e7eb; color: #111827; font-weight: 700;
+    text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em;
+}
+
+/* Transcript Ledger Tables */
+.ledger-table th { background: #111827 !important; color: #ffffff !important; }
+.ledger-row { transition: background-color 0.2s; }
+.ledger-row:hover { background-color: #fef3c7; } /* Subtle amber highlight */
+
+.leader-aura { border-left: 5px solid var(--hits-border); transition: border-color 0.3s ease; }
+.leader-aura:hover { border-left-color: var(--hits-accent); }
+.member-img { width: 65px; height: 65px; border-radius: 14px; object-fit: cover; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+.connector { width: 2px; height: 20px; background: var(--hits-border); margin-left: 32px; }
+
+.avatar-stack img {
+    width: 45px; height: 45px; border-radius: 50%; border: 3px solid #111827;
+    object-fit: cover; transition: transform 0.2s ease;
+}
+.avatar-stack img:hover { transform: translateY(-5px); z-index: 10 !important; }
